@@ -1,66 +1,34 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# API de Reservaciones (Laravel)
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+API REST académica desarrollada con Laravel 9 para la gestión de aerolíneas, vuelos, hoteles, disponibilidad de habitaciones y reservaciones de vuelos y hospedaje sobre MySQL.
 
-## About Laravel
+## Características principales
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Gestión de aerolíneas y vuelos:** consulta de aerolíneas (`GET /api/ver_aerolineas`), registro de aerolíneas (`POST /api/crear_aerolinea`), búsqueda de vuelos por fecha de salida, ciudad de origen y ciudad de destino (`GET /api/ver_vuelos/{fecha_salida}/{ciudad_salida}/{ciudad_destino}`), creación con generación automática de código `CV` (`POST /api/crear_vuelo`), actualización parcial (`PUT /api/modificar_vuelo`) y eliminación (`DELETE /api/eliminar_vuelo`).
+- **Reservaciones de vuelos:** registro de reservas de solo ida o ida y retorno con selección de clase (`Turista` o `Primera Clase`) y conteo de adultos y niños (`POST /api/reservar_vuelo`), además del listado general de reservas (`GET /api/ver_reservas_vuelo`).
+- **Gestión de hoteles y habitaciones:** listado de hoteles (`GET /api/ver_hoteles`), creación de hoteles con registro anidado de habitaciones e imágenes por URL (`POST /api/crear_hotel`), listado de habitaciones por hotel (`GET /api/habitaciones/{hotel}`) y filtrado paginado de habitaciones por hotel (`POST /api/filtrar_habitaciones/{hotel}`).
+- **Reservaciones de habitaciones:** registro de reservas con fechas de *check-in* y *check-out*, cantidad de huéspedes y total (`POST /api/reservar_habitacion`), junto con la consulta de reservas por hotel (`GET /api/reservas_hotel/{hotel}`).
+- **Esquema relacional en MySQL:** siete migraciones personalizadas para `aerolineas`, `vuelos`, `reserva_vuelos`, `hotels`, `habitacions`, `imagen_hotels` y `reserva_habitacions` con llaves foráneas.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Tecnologías utilizadas
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Backend:** PHP (`^8.0.2`), Laravel (`^9.19`), Laravel Sanctum (`^3.0`)
+- **Frontend parcial:** Blade (`plantilla.blade.php`), Bootstrap 5 (`5.2.1`), Bootstrap Icons (`1.9.1`), Vue.js 3 (CDN), Vite (`^3.0.0`), Axios
+- **Base de datos:** MySQL (migraciones Eloquent)
 
-## Learning Laravel
+## Contexto y estado del proyecto
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Proyecto académico enfocado en la capa backend de servicios REST para reservaciones de vuelos y hoteles. No está preparado para uso en producción.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+Relación y diferencias frente a proyectos relacionados del mismo portafolio:
+- **Relación con `sistema-reservaciones-laravel-vue`:** comparte el dominio de reservaciones de vuelos y hoteles en Laravel 9, pero `api-reservaciones-laravel` constituye una versión orientada únicamente a endpoints base de catálogo y reservas, sin los módulos de usuarios, métodos de pago, transacciones ni vistas completas del sistema web.
+- **Diferencias respecto a `sistema-aerolinea-laravel-vue`:** `api-reservaciones-laravel` no incluye las vistas funcionales de reservación (`/inicio`, `/lista_vuelos` y `/vuelos_reservados` están declaradas en `routes/web.php` sin archivos `.blade.php` asociados, conservando únicamente `plantilla.blade.php` y `welcome.blade.php`) ni las tablas de huéspedes o transacciones con datos de pago.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Limitaciones comprobadas en el código actual:
+- Los endpoints `/api/...` están definidos en `routes/web.php` sin middleware de autenticación ni autorización, y `VerifyCsrfToken` excluye todas las rutas (`*`).
+- Los controladores asignan parámetros de entrada directamente sin reglas formales de validación (`$request->validate(...)`).
+- No incluye seeders con datos iniciales ni pruebas automatizadas personalizadas para los endpoints de reservaciones.
 
-## Laravel Sponsors
+## Autor y colaboradores
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- **Daniel Alejandro Arita Leiva** — Desarrollo del proyecto (único contribuyente registrado en el historial Git).
